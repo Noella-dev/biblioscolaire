@@ -2,5 +2,6 @@ migration_venv/
 exports/
 *.json
 __pycache__/
-information/
+
+information.txt
 *.backup_oracle

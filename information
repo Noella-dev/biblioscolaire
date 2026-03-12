@@ -1,5 +1,0 @@
-ORACLE_CONFIG = {
-    'user':     os.environ.get('ORACLE_USER', 'system'),
-    'password': os.environ.get('ORACLE_PWD',  'oracle123'),
-    'dsn':      os.environ.get('ORACLE_DSN',  'localhost:1521/XE')
-}
