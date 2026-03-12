@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un livre{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:2rem;">
+  <a href="{{ url_for('index') }}" class="btn btn-ghost">← Retour</a>
+</div>
+
+<h1 class="section-title" style="margin-bottom:.5rem;">Ajouter un livre</h1>
+<p class="section-sub" style="margin-bottom:2rem;">
+  Insertion dans <span class="db-badge {{ active_db }}" style="display:inline-flex; vertical-align:middle;">{{ active_db|upper }}</span>
+</p>
+
+<div class="form-card">
+  <form method="POST">
+    <div class="form-group">
+      <label>Titre *</label>
+      <input type="text" name="titre" placeholder="Ex: Le Petit Prince" required>
+    </div>
+    <div class="form-group">
+      <label>Auteur *</label>
+      <input type="text" name="auteur" placeholder="Ex: Antoine de Saint-Exupéry" required>
+    </div>
+    <div class="form-group">
+      <label>Genre</label>
+      <select name="genre">
+        <option value="">— Sélectionner —</option>
+        <option>Roman</option>
+        <option>Conte</option>
+        <option>Poésie</option>
+        <option>Science-Fiction</option>
+        <option>Philosophie</option>
+        <option>Histoire</option>
+        <option>Biographie</option>
+      </select>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div class="form-group">
+        <label>Année de publication</label>
+        <input type="number" name="annee" placeholder="2024" min="1000" max="2099">
+      </div>
+      <div class="form-group">
+        <label>Stock (exemplaires)</label>
+        <input type="number" name="stock" value="1" min="0">
+      </div>
+    </div>
+    <div style="display:flex; gap:1rem; margin-top:.5rem;">
+      <button type="submit" class="btn btn-primary">Enregistrer</button>
+      <a href="{{ url_for('index') }}" class="btn btn-ghost">Annuler</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

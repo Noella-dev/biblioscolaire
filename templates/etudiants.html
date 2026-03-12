@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Étudiants{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Étudiants</h1>
+    <p class="page-sub">{{ etudiants|length }} étudiant(s) enregistré(s)</p>
+  </div>
+  <a href="/etudiants/ajouter" class="btn btn-primary">+ Ajouter</a>
+</div>
+
+{% if error %}<div class="flash error">Erreur connexion : {{ error }}</div>{% endif %}
+
+{% if etudiants %}
+<div class="card">
+  <table>
+    <thead><tr>
+      <th>ID</th><th>Nom</th><th>Matricule</th><th>Classe</th><th>Action</th>
+    </tr></thead>
+    <tbody>
+    {% for e in etudiants %}
+    <tr>
+      <td class="mono">#{{ e.id }}</td>
+      <td><strong>{{ e.nom }}</strong></td>
+      <td class="mono">{{ e.matricule }}</td>
+      <td><span class="badge badge-encours">{{ e.classe }}</span></td>
+      <td>
+        <a href="/etudiants/supprimer/{{ e.id }}" class="btn btn-danger btn-sm"
+           onclick="return confirm('Supprimer cet étudiant et ses emprunts ?')">✕ Supprimer</a>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state card" style="padding:4rem;">
+  <div class="icon">🎓</div>
+  <p>Aucun étudiant enregistré.</p>
+  <br><a href="/etudiants/ajouter" class="btn btn-primary">Ajouter le premier étudiant</a>
+</div>
+{% endif %}
+
+{% endblock %}

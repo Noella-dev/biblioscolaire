@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiblioScolaire — {% block title %}{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:          #f5f0e8;
+  --surface:     #fdfaf5;
+  --surface2:    #ede8df;
+  --border:      #d9cfc0;
+  --text:        #2c2416;
+  --muted:       #8a7560;
+  --accent:      #8b5e3c;
+  --accent-dark: #6b4528;
+  --accent-light:#f3ece0;
+  --oracle:      #c0392b;
+  --cassandra:   #2e7d52;
+  --danger:      #b83227;
+  --warn:        #c07a20;
+  --success:     #2e7d52;
+  --shadow:      0 2px 12px rgba(139,94,60,.10);
+  --shadow-md:   0 4px 24px rgba(139,94,60,.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+nav {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1rem 2.5rem;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  position:sticky; top:0; z-index:100;
+}
+.brand {
+  font-family:'Playfair Display', serif;
+  font-size:1.4rem; font-weight:700;
+  color:var(--accent); text-decoration:none;
+  display:flex; align-items:center; gap:.6rem;
+  letter-spacing:.3px;
+}
+.brand-icon {
+  width:34px; height:34px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  border-radius:8px; display:flex; align-items:center;
+  justify-content:center; font-size:1.1rem;
+}
+.nav-links { display:flex; gap:.3rem; align-items:center; }
+.nav-links a {
+  color:var(--muted); text-decoration:none; font-size:.88rem;
+  font-weight:700; padding:.45rem .9rem; border-radius:6px;
+  transition:all .18s; letter-spacing:.3px; text-transform:uppercase;
+  font-size:.78rem;
+}
+.nav-links a:hover { color:var(--accent); background:var(--accent-light); }
+
+.db-pill {
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.35rem .9rem; border-radius:2rem;
+  font-family:'DM Mono',monospace; font-size:.72rem;
+  font-weight:600; letter-spacing:.5px; margin-left:.5rem;
+}
+.db-pill.oracle    { background:#fdf0ed; color:var(--oracle); border:1.5px solid #f0b8b3; }
+.db-pill.cassandra { background:#e8f5ee; color:var(--cassandra); border:1.5px solid #a8d5b8; }
+.db-pill::before   { content:''; width:6px; height:6px; border-radius:50%;
+                     background:currentColor; animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+/* ── MAIN ── */
+main { max-width:1200px; margin:0 auto; padding:2.5rem 2rem; }
+
+/* ── FLASH ── */
+.flash {
+  padding:.9rem 1.3rem; border-radius:8px; margin-bottom:1.5rem;
+  font-size:.88rem; font-weight:600; display:flex; align-items:center; gap:.6rem;
+}
+.flash.success { background:#e8f5ee; border:1px solid #a8d5b8; color:#1e6b3e; }
+.flash.error   { background:#fdf0ed; border:1px solid #f0b8b3; color:#9c2a20; }
+
+/* ── BUTTONS ── */
+.btn {
+  display:inline-flex; align-items:center; gap:.45rem;
+  padding:.6rem 1.3rem; border-radius:7px;
+  font-family:'Lato', sans-serif; font-size:.85rem;
+  font-weight:700; cursor:pointer; border:none;
+  text-decoration:none; transition:all .18s; letter-spacing:.3px;
+}
+.btn-primary { background:var(--accent); color:#fff; box-shadow:0 2px 8px rgba(139,94,60,.3); }
+.btn-primary:hover { background:var(--accent-dark); transform:translateY(-1px); box-shadow:0 4px 14px rgba(139,94,60,.35); }
+.btn-danger  { background:#fdf0ed; color:var(--danger); border:1.5px solid #f0b8b3; }
+.btn-danger:hover  { background:#fae0db; }
+.btn-warn    { background:#fef5e7; color:var(--warn); border:1.5px solid #f0d090; }
+.btn-warn:hover    { background:#fdebc8; }
+.btn-ghost   { background:var(--surface); color:var(--muted); border:1.5px solid var(--border); }
+.btn-ghost:hover   { color:var(--accent); border-color:var(--accent); background:var(--accent-light); }
+.btn-sm { padding:.38rem .85rem; font-size:.78rem; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  margin-bottom:2rem; padding-bottom:1.5rem;
+  border-bottom:2px solid var(--border);
+}
+.page-title {
+  font-family:'Playfair Display', serif;
+  font-size:2rem; font-weight:700; color:var(--text); letter-spacing:.2px;
+}
+.page-sub { color:var(--muted); font-size:.88rem; margin-top:.4rem; }
+
+/* ── CARD ── */
+.card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; box-shadow:var(--shadow);
+}
+
+/* ── TABLE ── */
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+thead { background:var(--surface2); }
+th {
+  font-family:'DM Mono',monospace; font-size:.68rem; text-transform:uppercase;
+  letter-spacing:1px; color:var(--muted); padding:.85rem 1.1rem;
+  text-align:left; border-bottom:2px solid var(--border); font-weight:500;
+}
+td {
+  padding:.9rem 1.1rem; border-bottom:1px solid var(--border);
+  font-size:.88rem; vertical-align:middle;
+}
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:var(--accent-light); transition:background .15s; }
+
+.mono { font-family:'DM Mono',monospace; font-size:.8rem; color:var(--muted); }
+
+/* ── BADGES ── */
+.badge {
+  display:inline-block; padding:.22rem .75rem; border-radius:2rem;
+  font-size:.72rem; font-weight:700; letter-spacing:.3px;
+}
+.badge-roman   { background:#f3ece0; color:var(--accent); border:1px solid #d9cfc0; }
+.badge-info    { background:#e8f5ee; color:var(--cassandra); border:1px solid #a8d5b8; }
+.badge-other   { background:var(--surface2); color:var(--muted); border:1px solid var(--border); }
+.badge-encours { background:#eef2ff; color:#4a6fd4; border:1px solid #c0cdf5; }
+.badge-rendu   { background:#e8f5ee; color:var(--success); border:1px solid #a8d5b8; }
+.badge-retard  { background:#fef5e7; color:var(--warn); border:1px solid #f0d090; }
+.badge-classe  { background:#f3ece0; color:var(--accent-dark); border:1px solid #d9cfc0; }
+
+/* ── FORM ── */
+.form-wrap { max-width:580px; }
+.form-group { margin-bottom:1.4rem; }
+label {
+  display:block; font-size:.75rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.8px;
+  color:var(--muted); margin-bottom:.45rem;
+}
+input, select {
+  width:100%; background:var(--surface); border:1.5px solid var(--border);
+  border-radius:7px; padding:.75rem 1rem; color:var(--text);
+  font-family:'Lato',sans-serif; font-size:.9rem; transition:border-color .2s;
+}
+input:focus, select:focus {
+  outline:none; border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(139,94,60,.12);
+}
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align:center; padding:4rem 2rem; color:var(--muted); }
+.empty-state .icon { font-size:2.5rem; margin-bottom:1rem; }
+
+/* ── CODE ── */
+code {
+  font-family:'DM Mono',monospace; background:var(--accent-light);
+  color:var(--accent-dark); padding:.15rem .45rem; border-radius:4px; font-size:.8rem;
+}
+.cmd {
+  background:#2c2416; border:1px solid #4a3828; border-radius:9px;
+  padding:1rem 1.3rem; font-family:'DM Mono',monospace; font-size:.82rem;
+  color:#d4b896; margin:.5rem 0; line-height:1.9; overflow-x:auto;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="brand">
+    <div class="brand-icon">📚</div>
+    BiblioScolaire
+  </a>
+  <div class="nav-links">
+    <a href="/">Dashboard</a>
+    <a href="/etudiants">Étudiants</a>
+    <a href="/livres">Livres</a>
+    <a href="/emprunts">Emprunts</a>
+    <a href="/migration">Migration</a>
+    <span class="db-pill {{ active_db }}">{{ active_db|upper }}</span>
+  </div>
+</nav>
+
+<main>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat, msg in messages %}
+    <div class="flash {{ cat }}">
+      {% if cat == 'success' %}✓{% else %}⚠{% endif %} {{ msg }}
+    </div>
+  {% endfor %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

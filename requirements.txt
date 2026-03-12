@@ -1,0 +1,3 @@
+flask>=2.3
+oracledb as cx_Oracle>=8.3
+cassandra-driver>=3.28

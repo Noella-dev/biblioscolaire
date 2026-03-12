@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Nouvel emprunt{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:1.5rem;"><a href="/emprunts" class="btn btn-ghost">← Retour</a></div>
+<h1 class="page-title" style="margin-bottom:2rem;">Nouvel emprunt</h1>
+
+<div class="card form-wrap" style="padding:2rem;">
+  <form method="POST">
+    <div class="form-group">
+      <label>Étudiant *</label>
+      <select name="etudiant_id" required>
+        <option value="">— Sélectionner un étudiant —</option>
+        {% for e in etudiants %}
+        <option value="{{ e.id }}">{{ e.nom }} ({{ e.matricule }}) — {{ e.classe }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Livre *</label>
+      <select name="livre_id" required>
+        <option value="">— Sélectionner un livre disponible —</option>
+        {% for l in livres %}
+        <option value="{{ l.id }}">{{ l.titre }} — {{ l.auteur }} (stock: {{ l.stock }})</option>
+        {% endfor %}
+      </select>
+      {% if not livres %}
+      <p style="color:#f87171;font-size:.82rem;margin-top:.4rem;">⚠ Aucun livre disponible en stock.</p>
+      {% endif %}
+    </div>
+    <div class="form-group">
+      <label>Date de retour prévue *</label>
+      <input type="date" name="date_retour_prevue" required>
+    </div>
+    <div style="display:flex;gap:1rem;">
+      <button type="submit" class="btn btn-primary" {% if not livres %}disabled{% endif %}>
+        Enregistrer l'emprunt
+      </button>
+      <a href="/emprunts" class="btn btn-ghost">Annuler</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

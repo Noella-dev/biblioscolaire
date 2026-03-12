@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Emprunts{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Emprunts</h1>
+    <p class="page-sub">Historique et suivi des emprunts — jointure ETUDIANTS × LIVRES</p>
+  </div>
+  <a href="/emprunts/ajouter" class="btn btn-primary">+ Nouvel emprunt</a>
+</div>
+
+{% if error %}<div class="flash error">Erreur : {{ error }}</div>{% endif %}
+
+{% if emprunts %}
+<div class="card">
+  <table>
+    <thead><tr>
+      <th>ID</th><th>Étudiant</th><th>Matricule</th><th>Livre emprunté</th>
+      <th>Date emprunt</th><th>Retour prévu</th><th>Retour réel</th><th>Statut</th><th>Action</th>
+    </tr></thead>
+    <tbody>
+    {% for em in emprunts %}
+    <tr>
+      <td class="mono">#{{ em.id }}</td>
+      <td><strong>{{ em.etudiant }}</strong></td>
+      <td class="mono">{{ em.matricule }}</td>
+      <td>{{ em.titre }}</td>
+      <td class="mono">{{ em.date_emprunt }}</td>
+      <td class="mono">{{ em.date_retour_prevue }}</td>
+      <td class="mono">{{ em.date_retour_reelle }}</td>
+      <td>
+        {% if em.statut == 'en_cours' %}<span class="badge badge-encours">En cours</span>
+        {% elif em.statut == 'rendu' %}<span class="badge badge-rendu">Rendu</span>
+        {% elif em.statut == 'retard' %}<span class="badge badge-retard">⚠ Retard</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if em.statut != 'rendu' %}
+        <a href="/emprunts/retour/{{ em.id }}" class="btn btn-warn btn-sm"
+           onclick="return confirm('Confirmer le retour de ce livre ?')">↩ Retour</a>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state card" style="padding:4rem;">
+  <div class="icon">📖</div>
+  <p>Aucun emprunt enregistré.</p>
+  <br><a href="/emprunts/ajouter" class="btn btn-primary">Enregistrer un emprunt</a>
+</div>
+{% endif %}
+
+{% endblock %}

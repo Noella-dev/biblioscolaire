@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Tableau de bord</h1>
+    <p class="page-sub">Bibliothèque Scolaire — Base active :
+      <span class="db-pill {{ active_db }}" style="display:inline-flex;vertical-align:middle;">{{ active_db|upper }}</span>
+    </p>
+  </div>
+</div>
+
+<!-- Stats -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2.5rem;">
+
+  <a href="/etudiants" style="text-decoration:none;">
+    <div class="card" style="padding:1.5rem;border-top:4px solid #8b5e3c;transition:box-shadow .2s;"
+         onmouseover="this.style.boxShadow='0 6px 20px rgba(139,94,60,.2)'"
+         onmouseout="this.style.boxShadow='0 2px 12px rgba(139,94,60,.10)'">
+      <div style="font-size:1.6rem;margin-bottom:.7rem;"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#8b5e3c;">{{ stats.etudiants }}</div>
+      <div style="color:var(--muted);font-size:.85rem;margin-top:.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;">Étudiants</div>
+    </div>
+  </a>
+
+  <a href="/livres" style="text-decoration:none;">
+    <div class="card" style="padding:1.5rem;border-top:4px solid #6b4528;transition:box-shadow .2s;"
+         onmouseover="this.style.boxShadow='0 6px 20px rgba(107,69,40,.2)'"
+         onmouseout="this.style.boxShadow='0 2px 12px rgba(139,94,60,.10)'">
+      <div style="font-size:1.6rem;margin-bottom:.7rem;"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#6b4528;">{{ stats.livres }}</div>
+      <div style="color:var(--muted);font-size:.85rem;margin-top:.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;">Livres</div>
+    </div>
+  </a>
+
+  <a href="/emprunts" style="text-decoration:none;">
+    <div class="card" style="padding:1.5rem;border-top:4px solid #2e7d52;transition:box-shadow .2s;"
+         onmouseover="this.style.boxShadow='0 6px 20px rgba(46,125,82,.2)'"
+         onmouseout="this.style.boxShadow='0 2px 12px rgba(139,94,60,.10)'">
+      <div style="font-size:1.6rem;margin-bottom:.7rem;"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#2e7d52;">{{ stats.en_cours }}</div>
+      <div style="color:var(--muted);font-size:.85rem;margin-top:.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;">En cours</div>
+    </div>
+  </a>
+
+  <a href="/emprunts" style="text-decoration:none;">
+    <div class="card" style="padding:1.5rem;border-top:4px solid #b83227;transition:box-shadow .2s;"
+         onmouseover="this.style.boxShadow='0 6px 20px rgba(184,50,39,.2)'"
+         onmouseout="this.style.boxShadow='0 2px 12px rgba(139,94,60,.10)'">
+      <div style="font-size:1.6rem;margin-bottom:.7rem;"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:#b83227;">{{ stats.retard }}</div>
+      <div style="color:var(--muted);font-size:.85rem;margin-top:.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;">En retard</div>
+    </div>
+  </a>
+
+</div>
+
+<!-- Actions rapides -->
+<div class="card" style="padding:1.5rem;">
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--accent);margin-bottom:1.2rem;">
+    Actions rapides
+  </h2>
+  <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
+    <a href="/etudiants/ajouter" class="btn btn-ghost"> Ajouter un étudiant</a>
+    <a href="/livres/ajouter"    class="btn btn-ghost"> Ajouter un livre</a>
+    <a href="/emprunts/ajouter"  class="btn btn-primary"> Nouvel emprunt</a>
+    <a href="/migration"         class="btn btn-ghost">Migration Oracle → Cassandra</a>
+  </div>
+</div>
+
+{% endblock %}

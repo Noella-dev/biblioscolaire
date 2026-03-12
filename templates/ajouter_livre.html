@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un livre{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:1.5rem;"><a href="/livres" class="btn btn-ghost">← Retour</a></div>
+<h1 class="page-title" style="margin-bottom:2rem;">Ajouter un livre</h1>
+
+<div class="card form-wrap" style="padding:2rem;">
+  <form method="POST">
+    <div class="form-group">
+      <label>Titre *</label>
+      <input type="text" name="titre" placeholder="Ex: Introduction aux bases de données" required>
+    </div>
+    <div class="form-group">
+      <label>Auteur *</label>
+      <input type="text" name="auteur" placeholder="Ex: C.J. Date" required>
+    </div>
+    <div class="form-group">
+      <label>Genre</label>
+      <select name="genre">
+        <option value="">— Sélectionner —</option>
+        <option>Informatique</option>
+        <option>Mathématiques</option>
+        <option>Physique</option>
+        <option>Roman</option>
+        <option>Conte</option>
+        <option>Philosophie</option>
+        <option>Histoire</option>
+        <option>Biographie</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Année de publication</label>
+        <input type="number" name="annee" placeholder="2024" min="1800" max="2099">
+      </div>
+      <div class="form-group">
+        <label>Stock (exemplaires)</label>
+        <input type="number" name="stock" value="1" min="0">
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;">
+      <button type="submit" class="btn btn-primary">Enregistrer</button>
+      <a href="/livres" class="btn btn-ghost">Annuler</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

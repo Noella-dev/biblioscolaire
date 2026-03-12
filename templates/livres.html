@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Livres{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Livres</h1>
+    <p class="page-sub">{{ livres|length }} livre(s) dans le catalogue</p>
+  </div>
+  <a href="/livres/ajouter" class="btn btn-primary">+ Ajouter</a>
+</div>
+
+{% if error %}<div class="flash error">Erreur : {{ error }}</div>{% endif %}
+
+{% if livres %}
+<div class="card">
+  <table>
+    <thead><tr>
+      <th>ID</th><th>Titre</th><th>Auteur</th><th>Genre</th><th>Année</th><th>Stock</th><th>Action</th>
+    </tr></thead>
+    <tbody>
+    {% for l in livres %}
+    <tr>
+      <td class="mono">#{{ l.id }}</td>
+      <td><strong>{{ l.titre }}</strong></td>
+      <td>{{ l.auteur }}</td>
+      <td>
+        {% if l.genre == 'Informatique' %}<span class="badge badge-info">{{ l.genre }}</span>
+        {% elif l.genre == 'Roman' or l.genre == 'Conte' %}<span class="badge badge-roman">{{ l.genre }}</span>
+        {% elif l.genre %}<span class="badge badge-other">{{ l.genre }}</span>
+        {% else %}—{% endif %}
+      </td>
+      <td>{{ l.annee or '—' }}</td>
+      <td>
+        {% if l.stock == 0 %}<span style="color:#f87171;font-weight:600;">0</span>
+        {% elif l.stock <= 1 %}<span style="color:#fbbf24;">{{ l.stock }}</span>
+        {% else %}<span style="color:#4ade80;">{{ l.stock }}</span>{% endif %}
+      </td>
+      <td>
+        <a href="/livres/supprimer/{{ l.id }}" class="btn btn-danger btn-sm"
+           onclick="return confirm('Supprimer ce livre ?')">✕</a>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state card" style="padding:4rem;">
+  <div class="icon">📚</div>
+  <p>Aucun livre dans le catalogue.</p>
+  <br><a href="/livres/ajouter" class="btn btn-primary">Ajouter le premier livre</a>
+</div>
+{% endif %}
+
+{% endblock %}

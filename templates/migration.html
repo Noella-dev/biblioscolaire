@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Migration{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Migration Oracle → Cassandra</h1>
+    <p class="page-sub">Transfert des 3 tables : ETUDIANTS, LIVRES, EMPRUNTS</p>
+  </div>
+</div>
+
+<!-- Statut des BDs -->
+<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:center;margin-bottom:2.5rem;">
+  <div class="card" style="padding:1.5rem;">
+    <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;">
+      <span style="font-size:1.3rem;"></span>
+      <strong style="font-family:'Syne',sans-serif;">Oracle 18c XE</strong>
+    </div>
+    <div class="mono" style="margin-bottom:.5rem;">Port : 1521 | Conteneur : oracle-18c-xe</div>
+    <div id="oracle-status" style="font-size:.85rem;color:#5a6572;">Vérification…</div>
+  </div>
+
+  <div style="font-size:2rem;color:#4ade80;text-align:center;">→</div>
+
+  <div class="card" style="padding:1.5rem;">
+    <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;">
+      <span style="font-size:1.3rem;"></span>
+      <strong style="font-family:'Syne',sans-serif;">Cassandra 4.1</strong>
+    </div>
+    <div class="mono" style="margin-bottom:.5rem;">Port : 9042 | Conteneur : cassandra-4-1</div>
+    <div id="cassandra-status" style="font-size:.85rem;color:#5a6572;">Vérification…</div>
+  </div>
+</div>
+
+<!-- Étapes -->
+<h2 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#5a6572;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;">Étapes de migration</h2>
+
+{% for step in [
+  ('1', 'Démarrer les conteneurs', 'podman start oracle-18c-xe\npodman start cassandra-4-1'),
+  ('2', 'Activer le venv et installer les dépendances', 'source migration_venv/bin/activate\npip install flask oracledb cassandra-driver'),
+  ('3', 'Lancer l\'app Oracle et initialiser les données', 'ACTIVE_DB=oracle python app.py\n# Puis aller sur : http://localhost:5000/api/init_oracle'),
+  ('4', 'Lancer le script de migration', 'python scripts/migrate.py'),
+  ('5', 'Basculer vers Cassandra', 'ACTIVE_DB=cassandra python app.py\n# Même interface, données migrées !')
+] %}
+<div class="card" style="padding:1.2rem 1.5rem;margin-bottom:.8rem;display:flex;gap:1.2rem;align-items:flex-start;">
+  <div style="flex-shrink:0;width:2rem;height:2rem;background:#4ade80;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;">{{ step[0] }}</div>
+  <div style="flex:1;">
+    <div style="font-weight:600;margin-bottom:.5rem;">{{ step[1] }}</div>
+    <div class="cmd">{{ step[2] }}</div>
+  </div>
+</div>
+{% endfor %}
+
+<!-- Schéma des tables -->
+<h2 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#5a6572;text-transform:uppercase;letter-spacing:1px;margin:2rem 0 1rem;">Structure des 3 tables</h2>
+<div class="card" style="padding:1.5rem;">
+<div class="cmd" style="color:#e2ddd6;font-size:.8rem;line-height:1.9;">
+<span style="color:#4ade80;">ETUDIANTS</span>          <span style="color:#38bdf8;">LIVRES</span>              <span style="color:#fbbf24;">EMPRUNTS</span>
+──────────────────    ──────────────────    ─────────────────────────
+id (PK)               id (PK)               id (PK)
+nom                   titre                 etudiant_id (FK) ──→ ETUDIANTS
+matricule             auteur                livre_id    (FK) ──→ LIVRES
+mention               genre                 date_emprunt
+filiere               annee                 date_retour_prevue
+                      stock                 date_retour_reelle
+                                            statut (en_cours/rendu/retard)
+</div>
+</div>
+
+<script>
+fetch('/api/status').then(r=>r.json()).then(d=>{
+  document.getElementById('oracle-status').innerHTML = d.oracle
+    ? '<span style="color:#4ade80">✓ Connecté et opérationnel</span>'
+    : '<span style="color:#f87171">✗ Non accessible — démarrer le conteneur</span>';
+  document.getElementById('cassandra-status').innerHTML = d.cassandra
+    ? '<span style="color:#4ade80">✓ Connecté et opérationnel</span>'
+    : '<span style="color:#f87171">✗ Non accessible — démarrer le conteneur</span>';
+}).catch(()=>{
+  document.getElementById('oracle-status').textContent='Impossible de vérifier';
+  document.getElementById('cassandra-status').textContent='Impossible de vérifier';
+});
+</script>
+
+{% endblock %}
